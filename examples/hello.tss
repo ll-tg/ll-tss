@@ -1,0 +1,38 @@
+bot {
+    token: env("TELEGRAM_BOT_TOKEN");
+    schema_url: "https://raw.githubusercontent.com/ll-tg/api/main/api.min.json";
+    update_mode: polling;
+    strict_validation: false;
+    workers: 2;
+    queue_size: 1000;
+}
+
+start {
+    on: command("/start");
+    fsm.state: ready;
+    send_message.text: "Hello from TSS Framework";
+    send_message.parse_mode: HTML;
+    send_message.reply_markup: inline_keyboard([
+        [button("Start profile", "profile"), url_button("Website", "https://example.com")]
+    ]);
+}
+
+profile {
+    on: callback("profile");
+    fsm.state: awaiting_name;
+    answer_callback_query.text: "Tell me your name";
+    send_message.text: "What is your name?";
+}
+
+name_input {
+    state: awaiting_name;
+    fsm.name: event.text;
+    fsm.state: profile_complete;
+    send_message.text: "Thanks! Your profile is saved.";
+}
+
+welcome_button {
+    on: callback("welcome");
+    answer_callback_query.text: "Welcome opened";
+    edit_message_text.text: "Welcome button was clicked";
+}

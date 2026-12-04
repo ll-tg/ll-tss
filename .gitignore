@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+*.sqlite
+*.egg-info/
+dist/
+build/
+*.zip
+.tss-schema.json
+.env

@@ -1,0 +1,15 @@
+[Unit]
+Description=TSS Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tss-bot
+EnvironmentFile=/opt/tss-bot/.env
+ExecStart=/usr/bin/python3 -m tssbot run /opt/tss-bot/bot.tss --db /var/lib/tss-bot/tssbot.db
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+# Copy to /etc/nginx/sites-available/tss-bot and replace bot.example.com.
+server {
+    listen 80;
+    server_name bot.example.com;
+    client_max_body_size 4m;
+    location /telegram {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 45s;
+    }
+    location = /health { proxy_pass http://127.0.0.1:8080; }
+    location = /ready { proxy_pass http://127.0.0.1:8080; }
+}
+# Use certbot or an equivalent ACME client to add TLS before exposing this service.

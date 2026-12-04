@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tss-framework"
+version = "0.7.14"
+description = "An extensible schema-driven CSS-like DSL and Telegram Bot API framework"
+requires-python = ">=3.15"
+readme = "README.md"
+dependencies = ["libsql>=0.1.11"]
+
+[project.scripts]
+tss = "tssbot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]

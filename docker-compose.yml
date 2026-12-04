@@ -1,0 +1,14 @@
+services:
+  tss-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - tss-data:/app/data
+    environment:
+      TSS_DB: /app/data/tssbot.db
+      TSS_WEBHOOK_PATH: /telegram
+    ports:
+      - "8080:8080"
+volumes:
+  tss-data:
