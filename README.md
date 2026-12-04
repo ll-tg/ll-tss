@@ -2,16 +2,6 @@
 
 TSS is a schema-driven, CSS-like Telegram Bot API framework. Bot authors can create a bot with a `.tss` file and the CLI runner; Python imports are not required for normal bot development.
 
-## Highlights
-
-- Telegram Bot API 10.5-oriented method and type validation from the external [`ll-tg/api`](https://github.com/ll-tg/api) `api.min.json` schema.
-- No bundled Telegram API JSON and no `.tss-schema.json` cache.
-- Flat one-level-brace DSL with dotted method properties.
-- Polling and authenticated webhook transports with bounded queues, retries, metrics, and dead letters.
-- Memory or libSQL FSM/session storage.
-- First-party keyboards, media, inline, FSM, and RichMessage helpers.
-- Payment and Mini Apps are not framework-managed features.
-
 ## Quick start
 
 ```bash
