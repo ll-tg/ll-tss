@@ -22,6 +22,7 @@ For persistent local state, omit `--memory` or set `TSS_DB_PATH`. For webhook de
 - [Storage and deployment](docs/deployment.md)
 - [Security model](docs/security.md)
 - [Architecture and extension points](docs/architecture.md)
+- [External schema status](docs/api-schema-status.md)
 
 ## Project policy
 
