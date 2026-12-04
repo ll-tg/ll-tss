@@ -79,5 +79,7 @@ The workflow intentionally does not commit `api.min.json` or create `.tss-schema
             echo "External schema status is unchanged."
             exit 0
           fi
-          git commit -m "Sync external Telegram API schema status"
+          current_message="$(git log -1 --format=%B)"
+          sync_message="API Schema Updated: $(date -u +"%d %b, %Y")"
+          printf '%s\n%s\n' "$current_message" "$sync_message" | git commit -F -
           git push origin HEAD:main
